@@ -126,7 +126,7 @@ function watchdogProblem_(orders, now, seen, health) {
   var ids = waiting.map(function (r) { return r.data.orderId + ' (' + r.data.part + ')'; });
   if (!seen || now - seen > 30 * 60 * 1000) {
     return { ids: ids, why: 'The desk app has not checked for orders since ' + (seen ? new Date(seen).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : 'it was set up') + '.',
-      fix: 'Turn on the desk PC and log in (the desk starts by itself). If the PC is on, double-click Documents\\Drawing to STEP\\run-desk.cmd.' };
+      fix: 'Drawing to STEP is switched off. On the desk PC, double-click the Drawing to STEP icon on the desktop. It starts Fusion and Claude and models the waiting orders.' };
   }
   if (health && health.blocked) return { ids: ids, why: 'Automatic modelling is paused: ' + health.blocked, fix: 'Do what the pause message says, then press Retry automatic at http://localhost:7781.' };
   if (health && health.auto === false) return { ids: ids, why: 'Automatic modelling is switched off in the desk.', fix: 'Press "Turn automatic on" at http://localhost:7781.' };
