@@ -14,17 +14,19 @@ Free for every machine shop, fully automatic. A customer uploads a drawing on `d
 1. **Fusion**, signed in as toolflux@gmail.com, with Preferences > General > API > **Fusion MCP Server** ticked.
 2. **The desk app.** It checks for orders every 2 minutes and models them one at a time. If Fusion or the Claude sign-in is not ready, it waits (dashboard banner) and starts as soon as they are.
 
-## Running by itself (updated 2026-11-09)
-Nothing to start by hand. At Windows login:
-- `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\Drawing to STEP desk.vbs` (copy: `tools/dts-run-desk-hidden.vbs`) starts `Documents\Drawing to STEP\run-desk.cmd` **hidden**: no window to close by accident. **Delete that Startup file to stop auto-start.**
-- `run-desk.cmd` (copy: `tools/dts-run-desk.cmd`) runs the desk from `Documents\Drawing to STEP\_app`, a detached git worktree it updates to `origin/main` on every start, and restarts the desk 30 s after it stops. A second copy notices the first and exits. Log: `Documents\Drawing to STEP\desk-autostart.log`.
-- The desk **opens Fusion** (Start Menu shortcut "Autodesk Fusion") when it is not running, then waits for it to answer.
-- To stop it completely: Task Manager → end `node.exe` "dts-desk" and the `cmd.exe` running run-desk.cmd, or delete the Startup file and log off.
+## Starting and stopping (manual, updated 2026-11-30)
+Nothing runs until Roo starts it. Orders sent while it is off wait in the queue and are modelled after the next start.
+- **Start:** double-click **Drawing to STEP** on the desktop. It runs `Documents\Drawing to STEP\start.vbs` (copy: `tools/dts-start.vbs`), which starts `run-desk.cmd` hidden, waits for the desk, and opens the dashboard. Double-clicking while it runs just opens the dashboard.
+- **Stop:** press **Stop service** on the dashboard. The desk exits and does not restart. Fusion stays open; close it yourself if you want.
+- `run-desk.cmd` (copy: `tools/dts-run-desk.cmd`) runs the desk from `Documents\Drawing to STEP\_app`, a detached git worktree it updates to `origin/main` on every start, and restarts the desk 30 s after a crash. Exit code 3 = already running, 4 = stopped from the dashboard. Log: `Documents\Drawing to STEP\desk-autostart.log`.
+- The desk **opens Fusion** (Start Menu shortcut "Autodesk Fusion") when it is not running, then waits for it to answer. Claude runs only while the desk is modelling an order.
+- Recreate the icon: copy `tools/dts-start.vbs` → `start.vbs`, `tools/dts-run-desk.cmd` → `run-desk.cmd`, `tools/dts-icon.ico` → `dts-icon.ico` into `Documents\Drawing to STEP\`, then `cscript tools\dts-make-shortcut.vbs`.
+- There is no login auto-start any more (the old Startup `Drawing to STEP desk.vbs` was removed).
 - Recreate `_app` if it is ever deleted: `git worktree add --detach "%USERPROFILE%\Documents\Drawing to STEP\_app" origin/main` from the repo.
 - Dashboard: http://localhost:7781.
 
 ## Watchdog
-Every desk check sends the backend a heartbeat with the desk's health. Every 15 minutes the backend (`watchdog`, trigger made by `setupWatchdog`) looks for orders queued over 30 minutes. If the desk has gone quiet, is paused (sign-in, usage limit), is switched off, or is waiting for Fusion, you get **one** email ("Orders are waiting") saying what to do. It repeats at most every 6 hours for the same problem.
+Every desk check sends the backend a heartbeat with the desk's health. Every 15 minutes the backend (`watchdog`, trigger made by `setupWatchdog`) looks for orders queued over 30 minutes. If the desk is switched off (you get "double-click the icon"), is paused (sign-in, usage limit), is switched off, or is waiting for Fusion, you get **one** email ("Orders are waiting") saying what to do. It repeats at most every 6 hours for the same problem.
 
 ## Light or full model
 `fusion/drawing_complexity.py` measures the drawing. One vector sheet with up to 1,200 drawn paths goes to the light model (Sonnet) first; photos/scans, multi-sheet, bigger drawings and re-runs after a customer's answer use the full model (Opus). If the light model does not reach PASS, the full model re-runs the order before anything reaches the customer. Change with `DTS_MODEL_LIGHT`, `DTS_MODEL_FULL`, `DTS_LIGHT_MAX_PATHS`. The model used is in the desk log.

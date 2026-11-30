@@ -228,7 +228,7 @@ test('watchdog: one email to Roo when orders wait and the desk is silent or stuc
   g.sandbox.watchdog();
   assert.equal(g.mails.length, before + 1);
   assert.match(g.mails[before].subject, /Orders are waiting · 1/);
-  assert.match(g.mails[before].body, /run-desk\.cmd/);
+  assert.match(g.mails[before].body, /Drawing to STEP icon on the desktop/);
   g.sandbox.watchdog();
   assert.equal(g.mails.length, before + 1, 'not repeated within 6 hours');
 });

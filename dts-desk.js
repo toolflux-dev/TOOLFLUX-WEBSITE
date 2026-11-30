@@ -284,6 +284,12 @@ const server = http.createServer(async (req, res) => {
         if (config.auto) setTimeout(autoTick, 100);
         out = { ok: true, auto: config.auto }; break;
       case '/api/unblock': autoState.blocked = ''; setTimeout(autoTick, 100); out = { ok: true }; break;
+      case '/api/stop': // "Stop service": exit code 4 tells run-desk.cmd not to restart. Fusion stays open.
+        if (autoState.job && !body.force) { out = { ok: false, error: 'Claude is modelling ' + autoState.job.orderId + ' right now. Stop anyway? It will be modelled again next time.', busy: true }; break; }
+        out = { ok: true };
+        console.log('[desk] stopped by Roo from the dashboard');
+        setTimeout(() => process.exit(4), 300);
+        break;
       case '/api/run': // put a held order back in the automatic queue
         out = await api({ action: 'mark', orderId: body.orderId, status: 'queued', note: 'sent back to automatic modelling' });
         await pull(); setTimeout(autoTick, 100); break;
@@ -361,7 +367,7 @@ details{font-size:14px}pre{white-space:pre-wrap;font:13px/1.45 Consolas,monospac
 #fx .bad{background:#fdf3f2;color:var(--bad);padding:10px 24px;font-size:14px}#fx .bad b{display:block;margin-bottom:4px}#fx .good{background:#dff3ea;color:var(--ok);padding:6px 24px;font-size:13px}
 @media(max-width:760px){.o{grid-template-columns:1fr}}
 </style></head><body>
-<header><h1>Drawing to STEP · desk</h1><span class="s" id="s"></span><button class="q" id="refresh">Check for orders</button></header>
+<header><h1>Drawing to STEP · desk</h1><span class="s" id="s"></span><button class="q" id="refresh">Check for orders</button><button class="q" id="stopsvc">Stop service</button></header>
 <div id="fx"></div><div id="ab"></div>
 <main id="m"></main>
 <script>
@@ -398,6 +404,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   let r;
   if(b.id==='refresh'){b.disabled=true;r=await call('/api/pull');b.disabled=false;}
   else if(b.id==='unblock'){r=await call('/api/unblock');}
+  else if(b.id==='stopsvc'){if(!confirm('Stop Drawing to STEP? Orders will wait until you double-click the desktop icon again.'))return;
+    r=await call('/api/stop');if(r.busy){if(!confirm(r.error))return;r=await call('/api/stop',{force:true});}
+    if(r.ok){document.body.innerHTML='<main style="padding:48px 24px;font:16px Inter,Segoe UI,sans-serif"><h1 style="font-size:22px;margin-bottom:8px">Drawing to STEP is stopped.</h1><p>New orders wait in the queue. Double-click the Drawing to STEP icon on the desktop to start again.</p></main>';return;}}
   else if(b.id==='autot'){r=await call('/api/auto',{on:b.dataset.on==='1'});}
   else if(b.dataset.run){if(!confirm('Send '+b.dataset.run+' back to automatic modelling?'))return;r=await call('/api/run',{orderId:b.dataset.run});}
   else if(b.dataset.open){r=await call('/api/open',{orderId:b.dataset.open});}
