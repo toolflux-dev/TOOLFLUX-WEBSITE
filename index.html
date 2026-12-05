@@ -1110,7 +1110,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <!-- Grade chips -->
     <div class="tbadge tbadge-sm tb1" style="top:-10px;left:-72px">
       <div class="tbv" style="color:var(--teal-dark)">TFX-P25</div>
-      <div class="tbl">ISO P · Steel · AlTiN</div>
+      <div class="tbl">ISO P · Steel · CVD Al₂O₃</div>
     </div>
     <div class="tbadge tbadge-sm" style="position:absolute;top:80px;right:-72px;animation:tbf 3.6s ease-in-out infinite;animation-delay:.4s">
       <div class="tbv" style="color:#c0392b">TFX-M35</div>
@@ -1144,7 +1144,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="hfeat-band" id="hfeat">
     <div class="hfeat-item on" data-fi="0">
       <span class="hfeat-grade">TFX-P25</span>
-      <span class="hfeat-txt">ISO P · Steel &amp; Alloy Steel · AlTiN / TiAlN coating · High wear resistance · Up to 280 HB</span>
+      <span class="hfeat-txt">ISO P · Steel &amp; Alloy Steel · CVD Al₂O₃ coating · High wear resistance · Up to 280 HB</span>
     </div>
     <div class="hfeat-item" data-fi="1">
       <span class="hfeat-grade">TFX-M35</span>
@@ -1732,6 +1732,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
             <span class="calc-unit">mm</span>
           </div>
         </div>
+        <div class="calc-field">
+          <div class="calc-lbl">Machine Max Spindle Speed <span class="calc-opt">optional · caps the RPM</span></div>
+          <div class="calc-unit-row">
+            <input class="calc-inp" type="number" id="t-max" placeholder="e.g. 4000" min="1" step="100">
+            <span class="calc-unit">RPM</span>
+          </div>
+        </div>
         <button class="calc-go spk" onclick="calcT()">Calculate →</button>
       </div>
       <div class="calc-right">
@@ -1780,6 +1787,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
             <span class="calc-unit">mm</span>
           </div>
         </div>
+        <div class="calc-field">
+          <div class="calc-lbl">Drill Type</div>
+          <div class="calc-unit-row">
+            <select class="calc-inp" id="d-type">
+              <option value="sc-cool">Solid carbide · through-coolant</option>
+              <option value="sc-ext">Solid carbide · external coolant</option>
+              <option value="udrill">U-drill (indexable)</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-field">
+          <div class="calc-lbl">Machine Max Spindle Speed <span class="calc-opt">optional · caps the RPM</span></div>
+          <div class="calc-unit-row">
+            <input class="calc-inp" type="number" id="d-max" placeholder="e.g. 8000" min="1" step="100">
+            <span class="calc-unit">RPM</span>
+          </div>
+        </div>
         <button class="calc-go spk" onclick="calcD()">Calculate →</button>
       </div>
       <div class="calc-right">
@@ -1789,7 +1813,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <div class="calc-frow"><code>n = Vc × 1000 / (π × D)</code><span>Spindle speed (RPM)</span></div>
           <div class="calc-frow"><code>Vf = n × fn</code><span>Feed rate (mm/min)</span></div>
           <div class="calc-frow"><code>L/D = L / D</code><span>Depth ratio (for advisory)</span></div>
-          <div class="calc-frow"><code>t = (L / Vf) × 60</code><span>Cycle time per hole (s)</span></div>
+          <div class="calc-frow"><code>t = (L + 0.18·D + 1) / Vf × 60</code><span>Cutting time per hole (s) · 140° point + 1 mm approach; U-drill: no point</span></div>
+          <div class="calc-frow"><code>Vc, fn × 0.90 / 0.75–0.80 / 0.60–0.65</code><span>Auto-reduced above 2×D / 3×D / 5×D</span></div>
         </div>
       </div>
     </div>
@@ -1813,7 +1838,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
             <input class="calc-inp" type="number" id="m-fz" placeholder="e.g. 0.15" min="0.001" step="0.005">
             <span class="calc-unit">mm/tooth</span>
           </div>
-          <div class="calc-hint">High-feed APMT: 0.80–2.00 · Square insert SEKT: 0.08–0.22 · Round insert RDMT: 0.06–0.18</div>
+          <div class="calc-hint">High-feed cutters (HFMA/HFMB) only: 0.80–2.00 · APMT in 90° shoulder cutters: 0.08–0.20 · Square insert SEKT: 0.08–0.22 · Round insert RPMT: 0.06–0.18</div>
         </div>
         <div class="calc-field">
           <div class="calc-lbl">Cutter Diameter — D</div>
@@ -1843,6 +1868,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
             <span class="calc-unit">mm</span>
           </div>
         </div>
+        <div class="calc-field">
+          <div class="calc-lbl">Machine Max Spindle Speed <span class="calc-opt">optional · caps the RPM</span></div>
+          <div class="calc-unit-row">
+            <input class="calc-inp" type="number" id="m-max" placeholder="e.g. 8000" min="1" step="100">
+            <span class="calc-unit">RPM</span>
+          </div>
+        </div>
         <button class="calc-go spk" onclick="calcM()">Calculate →</button>
       </div>
       <div class="calc-right">
@@ -1853,6 +1885,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <div class="calc-frow"><code>Vf = n × z × fz</code><span>Table feed (mm/min)</span></div>
           <div class="calc-frow"><code>fn = fz × z</code><span>Feed per rev (mm/rev)</span></div>
           <div class="calc-frow"><code>MRR = Vf × ap × ae / 1000</code><span>Metal removal (cm³/min)</span></div>
+          <div class="calc-frow"><code>hex = fz × 2√(ae/D × (1 − ae/D))</code><span>Chip thickness when ae &lt; D/2</span></div>
         </div>
       </div>
     </div>
@@ -1877,7 +1910,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
             <input class="calc-inp" type="number" id="tf-e" placeholder="e.g. 4" min="1" step="1">
             <span class="calc-unit">edges</span>
           </div>
-          <div class="calc-hint">CNMG = 4 · TNMG = 3 · VCMT = 2 · Grooving = 2</div>
+          <div class="calc-hint">CNMG = 4 · DNMG = 4 · TNMG = 6 · WNMG = 6 · VCMT = 2 · Grooving = 2</div>
         </div>
         <div class="calc-field">
           <div class="calc-lbl">Parts / Holes per Edge</div>
@@ -1908,6 +1941,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <div class="calc-unit-row">
             <input class="calc-inp" type="number" id="cm-h" placeholder="e.g. 100" min="1" step="1">
             <span class="calc-unit">parts</span>
+          </div>
+        </div>
+        <div class="calc-field">
+          <div class="calc-lbl">Parts / Holes per Month <span class="calc-opt">optional · for monthly saving</span></div>
+          <div class="calc-unit-row">
+            <input class="calc-inp" type="number" id="cpc-vol" placeholder="e.g. 1000" min="1" step="1">
+            <span class="calc-unit">/ month</span>
           </div>
         </div>
         <button class="calc-go spk" onclick="doCPC()">Compare Cost →</button>
@@ -2153,18 +2193,21 @@ function doSF(){
 }
 
 function doCPC(){
-  const tfp=parseFloat(document.getElementById('tf-p').value),tfe=parseInt(document.getElementById('tf-e').value),tfh=parseInt(document.getElementById('tf-h').value);
-  const cmp=parseFloat(document.getElementById('cm-p').value),cme=parseInt(document.getElementById('cm-e').value),cmh=parseInt(document.getElementById('cm-h').value);
+  const tfp=cNum('tf-p'),tfe=cNum('tf-e'),tfh=cNum('tf-h');
+  const cmp=cNum('cm-p'),cme=cNum('cm-e'),cmh=cNum('cm-h'),vol=cNum('cpc-vol');
   const res=document.getElementById('cpc-res');
-  if(!tfp||!tfe||!tfh||!cmp||!cme||!cmh){res.innerHTML='<div class="remp"><div class="ret">Fill all fields to compare.</div></div>';return;}
-  const tf=(tfp/tfe)/tfh,cm=(cmp/cme)/cmh,sv=cm-tf,pct=(sv/cm*100);
+  if(!(tfp>0&&tfe>0&&tfh>0&&cmp>0&&cme>0&&cmh>0)){res.innerHTML='<div class="calc-res-warn">Fill all six fields with positive numbers to compare.</div>';return;}
+  if(Math.round(tfe)!==tfe||Math.round(cme)!==cme){res.innerHTML='<div class="calc-res-warn">Cutting edges must be a whole number.</div>';return;}
+  if(!isNaN(vol)&&!(vol>0)){res.innerHTML='<div class="calc-res-warn">Monthly volume must be a positive number, or leave it empty.</div>';return;}
+  const monthly=vol>0?vol:1000;
+  const tf=(tfp/tfe)/tfh,cm=(cmp/cme)/cmh,sv=Math.round((cm-tf)*100)/100,pct=(sv/cm*100);
   res.innerHTML=`<div class="rlbl">Cost Per Hole / Component</div>
   <div class="cpccols">
     <div class="cpccol"><div class="cpch tf">TOOLFLUX</div><div class="cpcb tf">₹${tf.toFixed(2)}</div><div class="cpcs">₹${tfp} ÷ ${tfe} edges ÷ ${tfh} pieces</div></div>
     <div class="cpccol"><div class="cpch cm">Current Tooling</div><div class="cpcb cm">₹${cm.toFixed(2)}</div><div class="cpcs">₹${cmp} ÷ ${cme} edges ÷ ${cmh} pieces</div></div>
   </div>
   <div class="cpcsv ${sv>0?'on':''}">
-    ${sv>0?`✓ TOOLFLUX saves ₹${sv.toFixed(2)} per hole — ${pct.toFixed(0)}% less. At 1000 holes/month: ₹${(sv*1000).toLocaleString('en-IN')}/month saved.`:`Current tooling is cheaper per hole at these numbers. WhatsApp us with real usage data.`}
+    ${sv>0?`✓ TOOLFLUX saves ₹${sv.toFixed(2)} per hole — ${pct.toFixed(0)}% less. At ${monthly.toLocaleString('en-IN')} holes/month${vol>0?'':' (example)'}: ₹${Math.round((cm-tf)*monthly).toLocaleString('en-IN')}/month saved.`:sv===0?`Both cost the same per hole at these numbers. WhatsApp us with real usage data.`:`Current tooling is cheaper per hole at these numbers. WhatsApp us with real usage data.`}
   </div>
   <div class="rhint" style="margin-top:1rem">Tooling cost only. Real savings include reduced downtime, fewer rejects, faster cycles. Call +91 8660234766 for full analysis.</div>`;
 }
@@ -2524,94 +2567,121 @@ function resGrid(cells){
   }).join('')+'</div>';
 }
 
+// ── SHARED HELPERS ──
+function cNum(id){var el=document.getElementById(id);if(!el)return NaN;var v=el.value.trim();return v===''?NaN:parseFloat(v);}
+function cErr(res,msg){res.innerHTML='<div class="calc-res-warn">'+msg+'</div>';}
+function cWa(text,label){return '<a href="https://wa.me/918660234766?text='+encodeURIComponent(text)+'" class="calc-go spk" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center;margin:1rem 0">'+label+'</a>';}
+// Applies an optional machine RPM limit. Returns {n, vc, capped}.
+function cRpm(vc,D,maxId){
+  var n=vc*1000/(Math.PI*D);
+  var max=cNum(maxId);
+  if(max>0&&n>max)return {n:max,vc:max*Math.PI*D/1000,capped:true,nFull:n};
+  return {n:n,vc:vc,capped:false,nFull:n};
+}
+function cCapNote(r,vc){
+  return '<div class="calc-res-warn">Your machine tops out at '+fmtN(r.n,0)+' RPM, below the '+fmtN(r.nFull,0)+' RPM this cutting speed needs. Results use '+fmtN(r.n,0)+' RPM, so the actual cutting speed is '+fmtN(r.vc,0)+' m/min instead of '+vc+'.</div>';
+}
+
 // ── TURNING ──
 function calcT(){
-  var vc=parseFloat(document.getElementById('t-vc').value);
-  var fn=parseFloat(document.getElementById('t-fn').value);
-  var D =parseFloat(document.getElementById('t-d').value);
-  var ap=parseFloat(document.getElementById('t-ap').value)||0;
+  var vc=cNum('t-vc'),fn=cNum('t-fn'),D=cNum('t-d'),ap=cNum('t-ap');
   var res=document.getElementById('t-res');
-  if(!vc||!fn||!D){res.innerHTML='<div class="calc-res-empty">Please enter Vc, fn and Diameter.</div>';return;}
-  var n=vc*1000/(Math.PI*D);
-  var Vf=n*fn;
-  var MRR=ap>0?vc*fn*ap:null;
-  var waText=encodeURIComponent('Hi TOOLFLUX! Turning: Vc='+vc+' m/min, fn='+fn+' mm/rev, D='+D+'mm → n='+Math.round(n)+' RPM, Vf='+Math.round(Vf)+' mm/min. Please advise on grade.');
+  if(!(vc>0&&fn>0&&D>0)){cErr(res,'Enter Vc, fn and Diameter as positive numbers.');return;}
+  if(!isNaN(ap)&&!(ap>0)){cErr(res,'Depth of cut must be a positive number, or leave it empty.');return;}
+  if(ap>0&&ap>=D/2){cErr(res,'Depth of cut must be less than the radius ('+fmtN(D/2,1)+' mm).');return;}
+  var r=cRpm(vc,D,'t-max');
+  var Vf=r.n*fn;
+  var MRR=ap>0?r.vc*fn*ap:null;
   var out=resGrid([
-    [fmtN(n,0),'RPM','Spindle Speed n'],
+    [fmtN(r.n,0),'RPM','Spindle Speed n'],
     [fmtN(Vf,0),'mm/min','Feed Rate Vf']
   ]);
   if(MRR!==null) out+=resGrid([[MRR.toFixed(2),'cm³/min','Metal Removal Rate MRR']]);
-  out+='<div class="calc-res-note">n = '+vc+' × 1000 / (π × '+D+') = <strong>'+Math.round(n)+' RPM</strong><br>Vf = '+Math.round(n)+' × '+fn+' = <strong>'+Math.round(Vf)+' mm/min</strong></div>';
-  out+='<a href="https://wa.me/918660234766?text='+waText+'" class="calc-go spk" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center;margin:1rem 0">WhatsApp for Grade Advice</a>';
+  if(r.capped) out+=cCapNote(r,vc);
+  out+='<div class="calc-res-note">n = '+vc+' × 1000 / (π × '+D+') = <strong>'+Math.round(r.nFull)+' RPM</strong>'+(r.capped?' → limited to <strong>'+Math.round(r.n)+'</strong>':'')+'<br>Vf = '+Math.round(r.n)+' × '+fn+' = <strong>'+Math.round(Vf)+' mm/min</strong></div>';
+  out+=cWa('Hi TOOLFLUX! Turning: Vc='+vc+' m/min, fn='+fn+' mm/rev, D='+D+'mm → n='+Math.round(r.n)+' RPM, Vf='+Math.round(Vf)+' mm/min. Please advise on grade.','WhatsApp for Grade Advice');
   res.innerHTML=out;
 }
 
 // ── DRILLING ──
+// Deep-hole reduction factors for Vc and fn by L/D band.
+function drillFactors(ld){
+  if(ld===null||ld<=3)return ld!==null&&ld>2?[0.9,0.9]:[1,1];
+  if(ld<=5)return [0.75,0.80];
+  return [0.60,0.65];
+}
 function calcD(){
-  var vc=parseFloat(document.getElementById('d-vc').value);
-  var fn=parseFloat(document.getElementById('d-fn').value);
-  var D =parseFloat(document.getElementById('d-d').value);
-  var L =parseFloat(document.getElementById('d-l').value)||0;
+  var vc=cNum('d-vc'),fn=cNum('d-fn'),D=cNum('d-d'),L=cNum('d-l');
+  var type=(document.getElementById('d-type')||{}).value||'sc-cool';
   var res=document.getElementById('d-res');
-  if(!vc||!fn||!D){res.innerHTML='<div class="calc-res-empty">Please enter Vc, fn and Diameter.</div>';return;}
-  var n=vc*1000/(Math.PI*D);
-  var Vf=n*fn;
+  if(!(vc>0&&fn>0&&D>0)){cErr(res,'Enter Vc, fn and Diameter as positive numbers.');return;}
+  if(!isNaN(L)&&!(L>0)){cErr(res,'Hole depth must be a positive number, or leave it empty.');return;}
   var ld=L>0?L/D:null;
-  var t=L>0?(L/Vf)*60:null;
-  var ldNote='',ldCls='calc-res-ok';
-  if(ld!==null){
-    if(ld<=2){ldNote='L/D ≤ 2 — Standard. Full Vc and fn applicable.';}
-    else if(ld<=3){ldNote='L/D ≈ 3 — Reduce Vc and fn by 10%. Peck every 1×D on steel.';ldCls='calc-res-note';}
-    else if(ld<=5){ldNote='L/D ≈ 5 — Reduce Vc × 0.75, fn × 0.80. Through-coolant strongly recommended. Peck every 0.5×D.';ldCls='calc-res-warn';}
-    else{ldNote='L/D > 5 — Reduce Vc × 0.60, fn × 0.65. Through-coolant mandatory (≥50 bar). Peck every 0.3×D. Call TOOLFLUX for deep-hole guidance.';ldCls='calc-res-warn';}
-  }
-  var waText=encodeURIComponent('Hi TOOLFLUX! Drilling Ø'+D+'mm: Vc='+vc+', fn='+fn+' → n='+Math.round(n)+' RPM, Vf='+Math.round(Vf)+' mm/min. Please advise on drill selection.');
+  if(type==='udrill'&&ld!==null&&ld>5){cErr(res,'U-drills go to 5×D at most. This hole is '+ld.toFixed(1)+'×D: use a solid carbide long-series drill or a gun drill. WhatsApp us for help choosing.');return;}
+  var f=drillFactors(ld);
+  var vcUse=vc*f[0],fnUse=fn*f[1];
+  var r=cRpm(vcUse,D,'d-max');
+  var Vf=r.n*fnUse;
+  // Point length: 140° solid carbide point ≈ 0.18×D; U-drill cuts a near-flat bottom. Plus 1 mm approach.
+  var tip=type==='udrill'?0:0.18*D;
+  var t=L>0?((L+tip+1)/Vf)*60:null;
+  var reduced=f[0]<1;
   var out=resGrid([
-    [fmtN(n,0),'RPM','Spindle Speed n'],
-    [fmtN(Vf,0),'mm/min','Feed Rate Vf']
+    [fmtN(r.n,0),'RPM',reduced?'Spindle Speed n (reduced for depth)':'Spindle Speed n'],
+    [fmtN(Vf,0),'mm/min',reduced?'Feed Rate Vf (reduced for depth)':'Feed Rate Vf']
   ]);
   if(ld!==null){
     out+=resGrid([
       [ld.toFixed(1),'×D','L/D Ratio'],
-      [t.toFixed(1),'sec','Cycle Time per Hole']
+      [t.toFixed(1),'sec','Cutting Time per Hole']
     ]);
-    out+='<div class="'+ldCls+'">'+ldNote+'</div>';
   }
-  out+='<div class="calc-res-note">n = '+vc+' × 1000 / (π × '+D+') = <strong>'+Math.round(n)+' RPM</strong><br>Vf = '+Math.round(n)+' × '+fn+' = <strong>'+Math.round(Vf)+' mm/min</strong></div>';
-  out+='<a href="https://wa.me/918660234766?text='+waText+'" class="calc-go spk" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center;margin:1rem 0">WhatsApp for Drill Recommendation</a>';
+  if(r.capped) out+=cCapNote(r,+vcUse.toFixed(0));
+  if(ld!==null){
+    var msg,cls;
+    if(reduced){msg='At '+ld.toFixed(1)+'×D the results above already use Vc × '+f[0].toFixed(2)+' and fn × '+f[1].toFixed(2)+' ('+fmtN(vcUse,0)+' m/min, '+fnUse.toFixed(3)+' mm/rev). ';cls=ld>3?'calc-res-warn':'calc-res-note';}
+    else{msg='L/D ≤ 2: full Vc and fn. ';cls='calc-res-ok';}
+    if(type==='udrill'){msg+='Never peck a U-drill: feed straight through with through-coolant on.';}
+    else if(type==='sc-cool'){msg+=ld<=5?'Solid carbide with through-coolant: drill in one pass, no pecking. Pecking chips carbide edges.':'Beyond 5×D: spot a pilot hole 2×D deep with a short drill first, then drill in one pass with a long-series through-coolant drill (40 bar or more).';}
+    else{msg+=ld<=3?'Solid carbide with external coolant: one pass is fine at this depth.':'Without through-coolant, chips pack in deep holes. Peck in 1×D steps with full retract, or switch to a through-coolant drill.';}
+    out+='<div class="'+cls+'">'+msg+'</div>';
+  }
+  out+='<div class="calc-res-note">n = '+fmtN(vcUse,0)+' × 1000 / (π × '+D+') = <strong>'+Math.round(r.nFull)+' RPM</strong>'+(r.capped?' → limited to <strong>'+Math.round(r.n)+'</strong>':'')+'<br>Vf = '+Math.round(r.n)+' × '+fnUse.toFixed(3)+' = <strong>'+Math.round(Vf)+' mm/min</strong>'+(t!==null?'<br>t = ('+L+' + '+tip.toFixed(1)+' point + 1 approach) / '+Math.round(Vf)+' × 60 = <strong>'+t.toFixed(1)+' s</strong>':'')+'</div>';
+  out+=cWa('Hi TOOLFLUX! Drilling Ø'+D+'mm'+(L>0?' x '+L+'mm deep':'')+': Vc='+vc+', fn='+fn+' → n='+Math.round(r.n)+' RPM, Vf='+Math.round(Vf)+' mm/min. Please advise on drill selection.','WhatsApp for Drill Recommendation');
   res.innerHTML=out;
 }
 
 // ── MILLING ──
 function calcM(){
-  var vc=parseFloat(document.getElementById('m-vc').value);
-  var fz=parseFloat(document.getElementById('m-fz').value);
-  var D =parseFloat(document.getElementById('m-d').value);
-  var z =parseInt(document.getElementById('m-z').value);
-  var ap=parseFloat(document.getElementById('m-ap').value)||0;
-  var ae=parseFloat(document.getElementById('m-ae').value)||0;
+  var vc=cNum('m-vc'),fz=cNum('m-fz'),D=cNum('m-d'),z=cNum('m-z'),ap=cNum('m-ap'),ae=cNum('m-ae');
   var res=document.getElementById('m-res');
-  if(!vc||!fz||!D||!z){res.innerHTML='<div class="calc-res-empty">Please enter Vc, fz, Diameter and number of teeth.</div>';return;}
-  var n=vc*1000/(Math.PI*D);
-  var Vf=n*z*fz;
+  if(!(vc>0&&fz>0&&D>0&&z>0)){cErr(res,'Enter Vc, fz, Diameter and number of teeth as positive numbers.');return;}
+  if(Math.round(z)!==z){cErr(res,'Number of teeth must be a whole number.');return;}
+  if(!isNaN(ap)&&!(ap>0)){cErr(res,'Axial depth must be a positive number, or leave it empty.');return;}
+  if(!isNaN(ae)&&!(ae>0)){cErr(res,'Radial depth must be a positive number, or leave it empty.');return;}
+  if(ae>D){cErr(res,'Radial depth ae ('+ae+' mm) cannot be larger than the cutter diameter ('+D+' mm).');return;}
+  var r=cRpm(vc,D,'m-max');
+  var Vf=r.n*z*fz;
   var fn=fz*z;
   var MRR=(ap>0&&ae>0)?(Vf*ap*ae)/1000:null;
-  var notes=[];
-  if(ae>0&&D>0){
-    var aeP=(ae/D)*100;
-    if(aeP>75) notes.push('Radial depth ae is '+aeP.toFixed(0)+'% of D (slotting range) — reduce Vc by 15–20%.');
-    else if(aeP<20) notes.push('Light radial engagement ('+aeP.toFixed(0)+'% of D) — consider increasing fz by 10–15% to maintain chip thickness.');
-  }
-  var waText=encodeURIComponent('Hi TOOLFLUX! Milling: Vc='+vc+', fz='+fz+', D='+D+'mm, z='+z+' → n='+Math.round(n)+' RPM, Vf='+Math.round(Vf)+' mm/min. Please advise on insert.');
   var out=resGrid([
-    [fmtN(n,0),'RPM','Spindle Speed n'],
+    [fmtN(r.n,0),'RPM','Spindle Speed n'],
     [fmtN(Vf,0),'mm/min','Table Feed Vf'],
     [fn.toFixed(3),'mm/rev','Feed per Rev fn (= fz × z)']
   ]);
   if(MRR!==null) out+=resGrid([[MRR.toFixed(2),'cm³/min','Metal Removal Rate MRR']]);
-  if(notes.length) out+='<div class="calc-res-note">'+notes.join('<br>')+'</div>';
-  out+='<div class="calc-res-note">n = '+vc+' × 1000 / (π × '+D+') = <strong>'+Math.round(n)+' RPM</strong><br>Vf = '+Math.round(n)+' × '+z+' × '+fz+' = <strong>'+Math.round(Vf)+' mm/min</strong></div>';
-  out+='<a href="https://wa.me/918660234766?text='+waText+'" class="calc-go spk" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center;margin:1rem 0">WhatsApp for Insert Recommendation</a>';
+  if(r.capped) out+=cCapNote(r,vc);
+  if(ae>0){
+    var x=ae/D,aeP=x*100;
+    if(aeP>75) out+='<div class="calc-res-note">Radial depth is '+aeP.toFixed(0)+'% of D (slotting range): reduce Vc by 15–20% and check chip evacuation.</div>';
+    else if(x<0.5){
+      // Radial chip thinning: hex = fz × 2√(x(1−x)) for ae < D/2
+      var k=2*Math.sqrt(x*(1-x)),hex=fz*k,fzAdj=fz/k,VfAdj=r.n*z*fzAdj;
+      out+='<div class="calc-res-warn">Chip thinning: at '+aeP.toFixed(0)+'% radial engagement the chip is only '+hex.toFixed(3)+' mm thick, not '+fz+' mm. If '+fz+' mm is the insert maker\'s feed for full engagement, raise fz to <strong>'+fzAdj.toFixed(3)+' mm</strong> (Vf <strong>'+fmtN(VfAdj,0)+' mm/min</strong>) to restore it. Stay within the insert\'s maximum feed.</div>';
+    }
+  }
+  out+='<div class="calc-res-note">n = '+vc+' × 1000 / (π × '+D+') = <strong>'+Math.round(r.nFull)+' RPM</strong>'+(r.capped?' → limited to <strong>'+Math.round(r.n)+'</strong>':'')+'<br>Vf = '+Math.round(r.n)+' × '+z+' × '+fz+' = <strong>'+Math.round(Vf)+' mm/min</strong></div>';
+  out+=cWa('Hi TOOLFLUX! Milling: Vc='+vc+', fz='+fz+', D='+D+'mm, z='+z+' → n='+Math.round(r.n)+' RPM, Vf='+Math.round(Vf)+' mm/min. Please advise on insert.','WhatsApp for Insert Recommendation');
   res.innerHTML=out;
 }
 
