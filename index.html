@@ -1283,7 +1283,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <div class="prob-body">
             <div class="prob-cols">
               <div><div class="prob-col-hd rc">Root Cause</div><div class="prob-col-txt">Workpiece material (mild steel, aluminium, copper) welds onto the cutting edge at low cutting speeds. The deposited material periodically breaks away, tearing the surface and causing dimensional inconsistency.</div></div>
-              <div><div class="prob-col-hd sc">Solution</div><div class="prob-col-txt">Increase Vc above 120 m/min (BUE disappears at higher temperatures). Use PVD-coated insert — TFX-P25 TiAlN for steel, polished uncoated TFX-U15 for aluminium. Switch to sharp, positive-rake geometry. Flood coolant to flush chips away. For Al: sharp edge, high Vc (250+ m/min).</div></div>
+              <div><div class="prob-col-hd sc">Solution</div><div class="prob-col-txt">Increase Vc above 120 m/min (BUE disappears at higher temperatures). Use a sharp PVD-coated insert for steel and polished uncoated TFX-U15 for aluminium. Switch to sharp, positive-rake geometry. Flood coolant to flush chips away. For Al: sharp edge, high Vc (250+ m/min).</div></div>
               <div><div class="prob-col-hd ic">Improvement</div><div class="prob-col-txt">Surface finish improves from Ra 3.2 → Ra 0.8. Dimensions become stable and repeatable. No more unpredictable tearing or gouging marks.</div></div>
             </div>
             <div class="prob-improve">✓ Stable Ra 0.8 — eliminate tearing and size drift</div>
@@ -1453,10 +1453,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <div class="pdsub pdov-trig" onclick="openPD('threading-ins')"><div><div class="psn">Threading Inserts</div><div class="psd">Full profile & 60° — Metric, BSP, UN, ACME, NPT</div></div><div class="psa">→</div></div>
         <div class="pdsub pdov-trig" onclick="openPD('grooving-ins')"><div><div class="psn">Grooving & Parting</div><div class="psd">External · Internal · Face grooving — 2 / 3 / 4 / 5 mm · TFX-P25 (Steel) · TFX-M35 (Stainless)</div></div><div class="psa">→</div></div>
         <div class="pdsub pdov-trig" onclick="openPD('cbn-ins')"><div><div class="psn">CBN Inserts — Hardened Steel</div><div class="psd">TFX-H15 &amp; TFX-H10 · Up to 60 HRC · Zero rake geometry · Finishing &amp; semi-finishing · Stable at high Vc</div></div><div class="psa">&#8594;</div></div>
-        <div class="pdsub pdov-trig" onclick="openPD('drilling-ins')"><div><div class="psn">Drilling Inserts</div><div class="psd">SPMG · WCMX — U-Drill bodies, Ø12.5–70mm, L/D2-D5</div></div><div class="psa">→</div></div>
+        <div class="pdsub pdov-trig" onclick="openPD('drilling-ins')"><div><div class="psn">Drilling Inserts</div><div class="psd">SPMG · WCMX — U-Drill bodies, Ø8.5–70mm, L/D2-D5</div></div><div class="psa">→</div></div>
       </div>
       <div class="grades">
-        <span class="gp g1" data-tt="ISO P · Steel, Alloy Steel · TFX-P25 · AlTiN/CVD · High wear resistance">TFX-P25 · ISO P</span>
+        <span class="gp g1" data-tt="ISO P · Steel, Alloy Steel · TFX-P25 · CVD Al₂O₃ · High wear resistance">TFX-P25 · ISO P</span>
         <span class="gp g2" data-tt="ISO M · Stainless 304/316 · TFX-M35 · TiSiN · Reduced BUE">TFX-M35 · ISO M</span>
         <span class="gp g3" data-tt="ISO K · Cast Iron Grey/SG · TFX-K20 · TiCN · Abrasion resistant">TFX-K20 · ISO K</span>
         <span class="gp" style="background:#4a7a3a" data-tt="ISO N · Aluminium, Copper, Non-ferrous · TFX-U15 · Polished/Uncoated · No sticking">TFX-U15 · ISO N</span>
@@ -1507,7 +1507,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       </div>
       <div class="szlbl" style="margin-top:.3rem">Coating &amp; Grade — hover for details</div>
       <div class="grades" style="margin-bottom:.9rem">
-        <span class="gp g1" data-tt="TFX-P25 · Steel Grade · AlTiN/TiAlN Coating · High wear resistance · Ideal for mild &amp; alloy steel">TFX-P25 · Steel</span>
+        <span class="gp g1" data-tt="TFX-P25 · Steel Grade · CVD Al₂O₃ Coating · High wear resistance · Ideal for mild &amp; alloy steel">TFX-P25 · Steel</span>
         <span class="gp g2" data-tt="TFX-M35 · Stainless Grade · TiSiN Coating · Reduces built-up edge · Better heat resistance for SS">TFX-M35 · SS</span>
         <span class="gp g3" data-tt="TFX-K20 · Cast Iron Grade · TiCN Coating · Excellent abrasion resistance · Stable dry machining">TFX-K20 · Cast Iron</span>
         <span class="gp" style="background:#4a7a3a" data-tt="TFX-U15 · Aluminium Grade · Polished / Uncoated · Smooth chip evacuation · Prevents material sticking">TFX-U15 · Aluminium</span>
@@ -2123,7 +2123,7 @@ const SFD={
   endmill:{steel:{vc:85,fz:.065,ap:1.5},en24:{vc:65,fz:.055,ap:1.2},ss304:{vc:42,fz:.04,ap:1},ss316:{vc:38,fz:.035,ap:.8},ci:{vc:75,fz:.07,ap:1.8},sgi:{vc:70,fz:.065,ap:1.5},al:{vc:280,fz:.13,ap:5}},
   threadmill:{steel:{vc:120,fz:.08,ap:null},en24:{vc:90,fz:.07,ap:null},ss304:{vc:60,fz:.05,ap:null},ss316:{vc:55,fz:.04,ap:null},ci:{vc:100,fz:.09,ap:null},sgi:{vc:90,fz:.08,ap:null},al:{vc:200,fz:.16,ap:null}}
 };
-const GRL={steel:'TFX-P25 (ISO P)',en24:'TFX-P25 (ISO P)',ss304:'TFX-M35 (ISO M)',ss316:'TFX-M35 (ISO M)',ci:'TFX-K20 (ISO K)',sgi:'TFX-K20 (ISO K)',al:'TiAlN Uncoated (ISO N)'};
+const GRL={steel:'TFX-P25 (ISO P)',en24:'TFX-P25 (ISO P)',ss304:'TFX-M35 (ISO M)',ss316:'TFX-M35 (ISO M)',ci:'TFX-K20 (ISO K)',sgi:'TFX-K20 (ISO K)',al:'TFX-U15 (ISO N)'};
 const TNN={turning:'Turning Insert',boring:'Boring Insert',milling_hfma:'HFMA Rapid Edge',milling_hfmb:'HFMB Force Edge',udrill:'U-Drill',endmill:'End Mill',threadmill:'Threading Insert'};
 const MNN={steel:'Mild Steel/EN8',en24:'EN24 Alloy',ss304:'SS 304',ss316:'SS 316',ci:'Grey Cast Iron',sgi:'SG Iron',al:'Aluminium'};
 
