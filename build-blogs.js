@@ -21,7 +21,7 @@ if (BLOGS.length !== SLUGS.length) throw new Error('Expected ' + SLUGS.length + 
 const ct = fs.readFileSync(ROOT + 'contact.html', 'utf8');
 let nav = ct.slice(ct.indexOf('<nav'), ct.indexOf('</nav>') + 6)
   .replace(/<a href="contact.html"\s*class="active">/, '<a href="contact.html">')
-  .replace('<a href="index.html#blog">Blog</a>', '<a href="index.html#blog" class="active">Blog</a>');
+  .replace('<a href="/#blog">Blog</a>', '<a href="/#blog" class="active">Blog</a>');
 const footer = ct.slice(ct.indexOf('<footer'), ct.indexOf('</footer>') + 9);
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -126,7 +126,7 @@ BLOGS.forEach((b, i) => {
 <body>
 ${nav}
 
-<div class="bnav"><a href="index.html">Home</a><span>/</span><a href="index.html#blog">Blog</a><span>/</span>${esc(b.cat)}</div>
+<div class="bnav"><a href="/">Home</a><span>/</span><a href="/#blog">Blog</a><span>/</span>${esc(b.cat)}</div>
 
 <header class="bhead">
   <div class="bcat">${esc(b.cat)}</div>
