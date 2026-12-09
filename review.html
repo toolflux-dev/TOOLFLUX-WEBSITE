@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><script src="/favicon-spin.js" defer></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tell us how our tools worked | TOOLFLUX</title>
+<meta name="description" content="Used TOOLFLUX tools or support? Tell us how it went, on Google or on WhatsApp.">
+<link rel="canonical" href="https://www.toolflux.co.in/review">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#F5F8FA;color:#012B42;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem 1.25rem}
+  .card{background:#fff;max-width:440px;width:100%;border:1px solid #E1E8EC;border-radius:6px;padding:2rem 1.5rem}
+  .logo{display:block;height:26px;margin-bottom:1.75rem}
+  h1{font-size:1.6rem;line-height:1.2;letter-spacing:-.02em;margin-bottom:.75rem}
+  p{font-size:.95rem;line-height:1.6;color:#3C5664;margin-bottom:1.25rem}
+  .btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:1rem;padding:1rem;border-radius:4px;margin-bottom:.75rem}
+  .btn-google{background:#0097B2;color:#fff}
+  .btn-wa{background:#fff;color:#012B42;border:2px solid #012B42}
+  .note{font-size:.82rem;color:#5B717C;margin:1rem 0 0}
+  .foot{font-size:.8rem;color:#5B717C;margin:1.5rem 0 0;border-top:1px solid #E1E8EC;padding-top:1rem}
+  .foot a{color:#0097B2}
+  [hidden]{display:none!important}
+</style>
+<script src="site-analytics.js" defer></script>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="/assets/toolflux-logo.svg" alt="TOOLFLUX">
+    <h1>How did our tools work for you?</h1>
+    <p>A few honest lines help other shop owners decide. Good or bad, we read every one.</p>
+
+    <a id="google" class="btn btn-google" href="#" target="_blank" rel="noopener" hidden>Review us on Google</a>
+    <a id="wa" class="btn btn-wa" href="#" target="_blank" rel="noopener">Send us a few words on WhatsApp</a>
+
+    <p class="note">We put your words on our website only if you say yes in your message, and only named the way you choose (for example "Production head, Pune machine shop").</p>
+    <p class="foot">TOOLFLUX, Vidyanagar, Hubli · <a href="/">toolflux.co.in</a></p>
+  </main>
+<script>
+  // Roo: paste the Google "Ask for reviews" link between the quotes once the Business Profile is verified.
+  var GOOGLE_REVIEW_URL = "";
+  if (GOOGLE_REVIEW_URL) {
+    var g = document.getElementById('google');
+    g.href = GOOGLE_REVIEW_URL;
+    g.hidden = false;
+  }
+  var msg = "Hi TOOLFLUX, a few words about your tools / service:\n\n\n" +
+    "Can you show this on your website? Yes / No\n" +
+    "If yes, name me as: (e.g. Production head, Pune machine shop)";
+  document.getElementById('wa').href = "https://wa.me/918660234766?text=" + encodeURIComponent(msg);
+</script>
+</body>
+</html>
