@@ -9,6 +9,15 @@ const PUBLISHED = '2026-06-02'; // commit d2d5b8a, when the articles first shipp
 
 const SLUGS = ['blog-insert-failure.html', 'blog-steel-vs-stainless.html', 'blog-deep-hole-drilling.html'];
 
+// Internal links from each article to the product family it is about, the calculator and contact (growth day 7).
+const CALC = ['/#calculators', 'Tools', 'Cutting speed, feed and RPM calculator'];
+const CONTACT = ['contact.html', 'Contact', 'Talk to TOOLFLUX, Hubli: WhatsApp, call or email'];
+const RELATED = [
+  [['/#pd-inserts', 'Products', 'Carbide inserts: turning, milling, grooving, threading'], CALC, CONTACT],
+  [['/#pd-inserts', 'Products', 'Carbide inserts in TFX-P25 (steel) and TFX-M35 (stainless)'], CALC, CONTACT],
+  [['/#pd-drills', 'Products', 'Carbide drills and U-drills'], CALC, CONTACT]
+];
+
 // ── 1. Extract BLOGS from index.html ──
 const idx = fs.readFileSync(ROOT + 'index.html', 'utf8');
 const bStart = idx.indexOf('const BLOGS=');
@@ -96,7 +105,8 @@ BLOGS.forEach((b, i) => {
   };
 
   const more = BLOGS.map((o, j) => j === i ? '' :
-    `<a href="${SLUGS[j]}"><small>${esc(o.cat)}</small>${esc(o.title)}</a>`).join('\n    ');
+    `<a href="${SLUGS[j]}"><small>${esc(o.cat)}</small>${esc(o.title)}</a>`).join('\n    ')
+    + '\n    ' + RELATED[i].map(([h, s, t]) => `<a href="${h}"><small>${esc(s)}</small>${esc(t)}</a>`).join('\n    ');
 
   const html = `<!DOCTYPE html>
 <html lang="en">
