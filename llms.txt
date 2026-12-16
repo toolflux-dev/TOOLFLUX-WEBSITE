@@ -24,6 +24,7 @@
 - [Why your inserts are failing before time](https://www.toolflux.co.in/blog-insert-failure.html)
 - [Steel vs stainless: choosing the grade](https://www.toolflux.co.in/blog-steel-vs-stainless.html)
 - [L/D ratio and deep hole drilling](https://www.toolflux.co.in/blog-deep-hole-drilling.html)
+- [How to read an insert code (ISO 1832), CNMG 120408 decoded](https://www.toolflux.co.in/blog-insert-code-iso-1832.html)
 
 ## Contact
 

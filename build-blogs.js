@@ -6,8 +6,10 @@ const vm = require('vm');
 const ROOT = require('path').resolve(process.argv[2] || __dirname) + '/';
 const BASE = 'https://www.toolflux.co.in/';
 const PUBLISHED = '2026-06-02'; // commit d2d5b8a, when the articles first shipped
+// Per-article publish date and byline month (growth day 9 added the 4th article).
+const DATES = [[PUBLISHED, 'June 2026'], [PUBLISHED, 'June 2026'], [PUBLISHED, 'June 2026'], ['2026-12-16', 'December 2026']];
 
-const SLUGS = ['blog-insert-failure.html', 'blog-steel-vs-stainless.html', 'blog-deep-hole-drilling.html'];
+const SLUGS = ['blog-insert-failure.html', 'blog-steel-vs-stainless.html', 'blog-deep-hole-drilling.html', 'blog-insert-code-iso-1832.html'];
 
 // Internal links from each article to the product family it is about, the calculator and contact (growth day 7).
 const CALC = ['/#calculators', 'Tools', 'Cutting speed, feed and RPM calculator'];
@@ -15,7 +17,8 @@ const CONTACT = ['contact.html', 'Contact', 'Talk to TOOLFLUX, Hubli: WhatsApp, 
 const RELATED = [
   [['/#pd-inserts', 'Products', 'Carbide inserts: turning, milling, grooving, threading'], CALC, CONTACT],
   [['/#pd-inserts', 'Products', 'Carbide inserts in TFX-P25 (steel) and TFX-M35 (stainless)'], CALC, CONTACT],
-  [['/#pd-drills', 'Products', 'Carbide drills and U-drills'], CALC, CONTACT]
+  [['/#pd-drills', 'Products', 'Carbide drills and U-drills'], CALC, CONTACT],
+  [['/#pd-inserts', 'Products', 'Carbide turning inserts: CNMG, DNMG, VNMG, WNMG, CCMT, DCMT, TNMG'], CALC, CONTACT]
 ];
 
 // ── 1. Extract BLOGS from index.html ──
@@ -56,6 +59,10 @@ body{padding-top:70px}
 .bart ul{padding-left:1.3rem;margin-bottom:1.2rem}
 .bart li{font-size:1rem;line-height:1.75;color:var(--mid);margin-bottom:.45rem}
 .bart strong{color:var(--T);font-weight:700}
+.btbl{overflow-x:auto;margin:0 0 1.4rem}.btbl table{border-collapse:collapse;width:100%;font-size:.92rem}
+.btbl th,.btbl td{border-bottom:1px solid var(--rule);padding:.6rem .7rem;text-align:left;vertical-align:top;color:var(--mid)}
+.btbl th{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.bart p.bsrc{font-size:.8rem;color:var(--mut)}
 .bcta{max-width:760px;margin:2rem auto 0;padding:0 1.5rem}
 .bcta-in{background:var(--ink);color:#fff;padding:2rem;border-radius:2px;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
 .bcta-in strong{display:block;font-size:1.05rem;margin-bottom:.3rem}
@@ -84,8 +91,8 @@ BLOGS.forEach((b, i) => {
         '@type': 'BlogPosting',
         headline: b.title,
         description: desc,
-        datePublished: PUBLISHED,
-        dateModified: PUBLISHED,
+        datePublished: DATES[i][0],
+        dateModified: DATES[i][0],
         inLanguage: 'en',
         mainEntityOfPage: url,
         articleSection: b.cat,
@@ -141,7 +148,7 @@ ${nav}
 <header class="bhead">
   <div class="bcat">${esc(b.cat)}</div>
   <h1>${esc(b.title)}</h1>
-  <div class="bmeta">TOOLFLUX Engineering · June 2026${readTime ? ' · ' + readTime + ' min read' : ''}</div>
+  <div class="bmeta">TOOLFLUX Engineering · ${DATES[i][1]}${readTime ? ' · ' + readTime + ' min read' : ''}</div>
 </header>
 
 <article class="bart">
